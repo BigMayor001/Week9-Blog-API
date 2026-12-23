@@ -14,6 +14,14 @@ app.use(express.json()); // Parse JSON bodies
 app.use("/api/auth", authRoutes); // -> /api/auth/signup, /api/auth/login
 app.use("/api/articles", articleRoutes); // -> /api/articles, /api/articles/:id
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "success",
+    message: "Welcome to Blog API - Server is running",
+  });
+});
+
+
 // 404 - for any route not found
 // 👈 Use app.use, NOT app.all("*") - Express 5 no accept "*" again
 app.use((req, res, next) => {
