@@ -16,12 +16,12 @@ const userSchema = new mongoose.Schema({
 
      password:{
         type: String,
-        required: true
+        required: true,
+        select: false // select:false = don't return password by default
     
     },
 }, 
-{timestamps: true }
-
+{timestamps: true } // Adds createdAt + updatedAt
 );
 
 module.exports = mongoose.model("User", userSchema);

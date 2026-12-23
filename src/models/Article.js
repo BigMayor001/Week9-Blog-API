@@ -5,7 +5,9 @@ const articleSchema = new mongoose.Schema({
   title: {
     type: String,  
     required: true,
-    minLength: 5
+    trim: true,
+    minLength: 5,
+    maxLength: 100
   },
   content: {
     type: String,
@@ -15,7 +17,7 @@ const articleSchema = new mongoose.Schema({
   author: {
     type: mongoose.Schema.Types.ObjectId, 
     ref: "User",
-    required: true,
+    required: true, // Link to User
   },   
 },
   { timestamps: true }
